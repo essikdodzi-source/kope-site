@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kɔƒe immersif</title>
+<meta name="claude:search" content="Maquette d'un site immersif et scénarisé pour Kɔƒe, l'entraide entre voisins au Togo. En faisant défiler, on suit une histoire écran par écran : une voisine confie une tâche, des voisins proposent leur aide, l'entente, la tâche accomplie et le geste. Photos plein écran, téléphone animé, jaune et noir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, digne, un récit de quartier raconté comme un court film.
+   IDEA: un film qu'on fait avancer avec le doigt — chaque défilement est un plan.
+   PICTURE: photos plein écran du Togo + le téléphone de l'appli qui vit l'histoire.
+   COLOUR and TYPE: jaune Kɔƒe, noir chaud, blanc cassé ; Manrope 800 / 400.
+   LAYOUT: scènes collées à l'écran (sticky), texte court en haut, téléphone en bas ; côte à côte sur ordinateur. */
+:root{color-scheme:dark;--y:#ffd21f;--ink:#0f0f0c;--ink2:#1a1a15;--w:#f7f4ec;--mu:#c9c6bb;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--w);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+p{margin:0}
+img{display:block;max-width:100%}
+.scene{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:rgba(255,255,255,.08)}
+#bar i{display:block;height:100%;width:0;background:var(--y)}
+.top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-shadow:0 2px 14px #0008}
+.brand img{width:34px;height:34px;border-radius:9px}
+.tag{font-size:13px;color:var(--ink);background:var(--y);padding:5px 11px;border-radius:99px;font-weight:600}
+</style>
+<div id="bar"><i></i></div>
+<header class="top"><div class="brand"><img src="img/logo-kope.png" alt="">Kɔƒe</div><span class="tag">Maquette</span></header>
+
+<!-- Ouverture -->
+<style>
+#open{height:230vh}
+#open .stick{display:grid;place-items:center;text-align:center;padding:0 max(6vw,20px);background:radial-gradient(ellipse at 50% 60%,#2a2612 0%,var(--ink) 62%)}
+#open .logo{width:clamp(84px,14vw,120px);border-radius:24px;margin:0 auto 34px;box-shadow:0 20px 60px #0009;transform:scale(calc(1.25 - var(--p,0)*.35));opacity:calc(1 - var(--p,0)*1.4)}
+#open h1{font-size:clamp(34px,7vw,76px);max-width:15ch;margin:auto}
+#open h1 span{display:block;opacity:.08;transform:translateY(14px);transition:opacity .7s,transform .7s}
+#open h1 span.on{opacity:1;transform:none}
+#open h1 .y{color:var(--y)}
+.hint{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint b{width:22px;height:36px;border:2px solid var(--mu);border-radius:12px;position:relative}
+.hint b::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--y);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+</style>
+<section class="scene" id="open" data-sticky>
+  <div class="stick">
+    <div>
+      <img class="logo" src="img/logo-kope.png" alt="Logo Kɔƒe">
+      <h1><span>Au Togo,</span><span>personne ne doit rester</span><span class="y">seul dans la difficulté.</span></h1>
+    </div>
+    <div class="hint"><b></b>Faites défiler, l'histoire commence</div>
+  </div>
+</section>
+
+<!-- L'histoire d'Afi -->
+<style>
+#story{height:760vh}
+.bgs,.bgs img{position:absolute;inset:0;width:100%;height:100%}
+.bgs img{object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s ease,transform 7s ease-out}
+.bgs img.on{opacity:1;transform:scale(1.02)}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.94) 0%,rgba(10,10,8,.78) 30%,rgba(10,10,8,.35) 55%,rgba(10,10,8,.6) 80%,rgba(10,10,8,.94) 100%)}
+.stage{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr;padding:calc(78px + env(safe-area-inset-top)) max(6vw,20px) calc(18px + env(safe-area-inset-bottom));gap:12px}
+.caps{position:relative;min-height:11em}
+.cap{position:absolute;inset:20px 0 auto;text-shadow:0 2px 16px #000c;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;color:var(--y);font-weight:600;font-size:14px;margin-bottom:8px}
+.cap h2{font-size:clamp(30px,6.2vw,54px);margin-bottom:10px}
+.cap p{color:#e8e4d8;max-width:34ch}
+.dots{position:absolute;top:0;left:0;display:flex;gap:6px}
+.dots i{width:18px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .4s,width .4s}
+.dots i.on{background:var(--y);width:30px}
+.phwrap{display:grid;place-items:end center}
+.phone{--h:min(54svh,500px);height:var(--h);width:calc(var(--h)*.5);border-radius:calc(var(--h)*.08);background:#0b0b09;padding:9px;box-shadow:0 0 0 2px #3a3a33,0 40px 90px #000b;transform:translateY(115%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.phone.up{transform:none}
+.scr{position:relative;height:100%;border-radius:calc(var(--h)*.065);overflow:hidden;background:var(--w);color:var(--ink);font-size:calc(var(--h)*.026)}
+.scr>div{position:absolute;inset:0;padding:12% 7% 6%;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s;display:flex;flex-direction:column;gap:.7em}
+.scr>div.on{opacity:1;transform:none}
+.scr h4{margin:0;font-size:1.45em;line-height:1.15;letter-spacing:-.02em}
+.scr .lbl{font-size:.82em;color:#6d6a60;margin-bottom:.15em}
+.fld{background:#ece8dc;border-radius:.8em;padding:.6em .8em;font-weight:600}
+.btn{white-space:nowrap;font-size:.92em;margin-top:auto;background:var(--ink);color:var(--y);text-align:center;font-weight:800;padding:.85em;border-radius:1em}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.o{background:none;color:var(--ink);border:1.5px solid #cfcabb;margin-top:0}
+.chip{align-self:flex-start;background:var(--y);font-weight:800;font-size:.85em;padding:.3em .7em;border-radius:99px}
+.aid{display:flex;gap:.6em;align-items:center;background:#fff;border:1px solid #e3dfd3;border-radius:.9em;padding:.55em .65em;opacity:0;transform:translateX(40px);transition:opacity .5s,transform .5s}
+.on .aid{opacity:1;transform:none}.on .aid:nth-child(4){transition-delay:.25s}.on .aid:nth-child(5){transition-delay:.5s}
+.av{flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#efe3a6}
+.aid b{display:block;font-size:.95em}.aid span{font-size:.8em;color:#6d6a60}
+.aid em{margin-left:auto;font-style:normal;font-weight:800;white-space:nowrap}
+.ok{width:3.2em;height:3.2em;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:1.4em;font-weight:800;margin:.6em auto .2em}
+.proof{border-radius:.9em;overflow:hidden;aspect-ratio:16/10}.proof img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;justify-content:space-between;gap:.5em;border-bottom:1px solid #e3dfd3;padding:.45em 0}.row b{white-space:nowrap}
+.note{font-size:12px;color:var(--mu);position:absolute;right:max(6vw,20px);bottom:calc(10px + env(safe-area-inset-bottom))}
+@media (min-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;padding-left:8vw;padding-right:8vw;gap:6vw}
+  .caps{min-height:16em}.cap{top:50%;transform:translateY(calc(-50% + 18px))}.cap.on{transform:translateY(-50%)}
+  .cap p{font-size:20px}
+  .phone{--h:min(78svh,640px)}
+  .phwrap{place-items:center}
+}
+</style>
+<section class="scene" id="story" data-sticky>
+  <div class="stick">
+    <div class="bgs">
+      <img class="on" src="img/quartier-entraide.webp" alt="">
+      <img src="img/client-demande.webp" alt="">
+      <img src="img/cuisiniere-proposition.webp" alt="">
+      <img src="img/accord-menuisier.webp" alt="">
+      <img src="img/travail-confirme.webp" alt="">
+      <img src="img/gain-recu.webp" alt="">
+    </div>
+    <div class="veil"></div>
+    <div class="stage">
+      <div class="caps">
+        <div class="cap on"><small>Lomé, un matin</small><h2>La porte de la cuisine ne ferme plus.</h2><p>Afi part au travail dans une heure. Elle n'a ni le temps ni les outils.</p></div>
+        <div class="cap"><small>Sur son téléphone</small><h2>Elle confie la tâche.</h2><p>Ce qu'il faut faire, où, quand, et le geste envisagé. Ses voisins sont prévenus.</p></div>
+        <div class="cap"><small>Quelques minutes plus tard</small><h2>Des voisins proposent leur aide.</h2><p>Dans son entourage, trois voisins qui savent faire répondent.</p></div>
+        <div class="cap"><small>Le choix</small><h2>L'entente.</h2><p>Afi choisit Kodjo, menuisier, deux rues plus loin. Ils s'entendent sur le geste.</p></div>
+        <div class="cap"><small>Le soir même</small><h2>C'est bien fait.</h2><p>Kodjo répare la porte et montre la tâche accomplie, en photo. Afi confirme.</p></div>
+        <div class="cap"><small>Et pour Kodjo</small><h2>Le geste, une fois la tâche finie.</h2><p>Il le reçoit dès que tout est terminé. Et dans le quartier, on parle bien de lui.</p></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="phwrap">
+        <div class="phone" aria-label="Écran de l'appli Kɔƒe">
+          <div class="scr">
+            <div class="on"><span class="chip">Nouvelle tâche à confier</span>
+              <div><div class="lbl">Ce qu'il faut faire</div><div class="fld">Réparer la porte de la cuisine</div></div>
+              <div><div class="lbl">Savoir-faire</div><div class="fld">Menuiserie</div></div>
+              <div><div class="lbl">Où et quand</div><div class="fld">Bè, Lomé · aujourd'hui, 16 h</div></div>
+              <div><div class="lbl">Geste envisagé</div><div class="fld">5 000 FCFA</div></div>
+              <div class="btn">Confier la tâche</div></div>
+            <div><span class="chip">Ma tâche</span><h4>3 aides proposées</h4>
+              <div class="aid"><span class="av">K</span><div><b>Kodjo</b><span>Menuisier · 600 m</span></div><em>6 000</em></div>
+              <div class="aid"><span class="av">Y</span><div><b>Yao</b><span>Menuisier · 1,2 km</span></div><em>5 000</em></div>
+              <div class="aid"><span class="av">M</span><div><b>Mawuli</b><span>Menuisier · 2 km</span></div><em>7 000</em></div>
+              <div class="btn">Choisir Kodjo</div></div>
+            <div><span class="chip">Vers l'entente</span><h4>Entente avec Kodjo</h4>
+              <div class="row"><span>Tâche</span><b>Porte de cuisine</b></div>
+              <div class="row"><span>Quand</span><b>Aujourd'hui, 16 h</b></div>
+              <div class="row"><span>Geste convenu</span><b>6 000 FCFA</b></div>
+              <div class="btn y">Faire mon geste · 6 000 FCFA</div></div>
+            <div><span class="chip">Tâche accomplie à confirmer</span>
+              <div class="proof"><img src="img/travail-confirme.webp" alt="Photo de la tâche accomplie"></div>
+              <p>Kodjo a terminé. Regardez la photo, puis confirmez.</p>
+              <div class="btn y">C'est bien fait</div><div class="btn o">Signaler un souci</div></div>
+            <div><span class="chip">Geste</span><div class="ok">✓</div><h4 style="text-align:center">Kodjo a reçu son geste</h4>
+              <p style="text-align:center">Tâche accomplie, entente respectée.</p>
+              <div class="fld" style="text-align:center">On parle bien de vous</div>
+              <div class="btn">Confier une autre tâche</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="note">Scène d'illustration : prénoms et montants inventés.</span>
+  </div>
+</section>
+
+<!-- Savoir-faire -->
+<style>
+#savoir{background:var(--y);color:var(--ink);padding:clamp(70px,11vw,140px) 0}
+#savoir .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 40px}
+#savoir h2{font-size:clamp(34px,6.5vw,72px);max-width:13ch}
+#savoir p{font-size:19px;max-width:40ch;margin-top:14px}
+.reel{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:left 55s linear infinite}
+.reel:hover .track,.reel:active .track{animation-play-state:paused}
+.track figure{margin:0;width:clamp(170px,22vw,240px);flex:none;background:var(--ink);color:var(--w);border-radius:18px;overflow:hidden}
+.track img{width:100%;aspect-ratio:9/8;object-fit:cover}
+.track figcaption{padding:10px 14px 13px;font-weight:600}
+@keyframes left{to{transform:translateX(-50%)}}
+</style>
+<section id="savoir">
+  <div class="in"><h2>Chacun sait faire quelque chose.</h2><p>Un savoir-faire, un peu de temps : c'est assez pour aider un voisin. Et un jour, c'est lui qui vous aidera.</p></div>
+  <div class="reel"><div class="track" id="track"></div></div>
+</section>
+
+<!-- Village et Kɔme -->
+<style>
+.duo{height:330vh}
+.duo .cap{left:0;right:0;top:auto;bottom:0}
+.duo .stage{grid-template-rows:1fr;align-items:end;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.duo .caps{min-height:12em}
+@media (min-width:900px){.duo .stage{grid-template-columns:1fr;padding-left:8vw}.duo .cap{top:auto;transform:translateY(18px)}.duo .cap.on{transform:none}.duo .cap h2{font-size:64px}}
+</style>
+<section class="scene duo" id="village" data-sticky>
+  <div class="stick">
+    <div class="bgs"><img class="on" src="img/village-entraide.webp" alt=""><img src="img/recolte-cacao.webp" alt=""></div>
+    <div class="veil"></div>
+    <div class="stage"><div class="caps">
+      <div class="cap on"><small>Au village aussi</small><h2>La force du village, à portée de téléphone.</h2><p>Les récoltes, les toits, les transports : on s'est toujours aidés. Maintenant, on se trouve plus vite.</p></div>
+      <div class="cap"><small>Un seul compte, deux visages</small><h2>Kɔme en ville, Kɔƒe au village.</h2><p>Chaque espace garde ses voisins et ses habitudes. Vous passez de l'un à l'autre quand vous voulez.</p></div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="scene duo" id="sejour" data-sticky>
+  <div class="stick">
+    <div class="bgs"><img class="on" src="img/sejour-aeroport.webp" alt=""><img src="img/sejour-logement.webp" alt=""></div>
+    <div class="veil"></div>
+    <div class="stage"><div class="caps">
+      <div class="cap on"><small>De l'étranger</small><h2>Kossi rentre au pays en août.</h2><p>Un chauffeur l'attend à l'aéroport. Il le sait déjà depuis Paris.</p></div>
+      <div class="cap"><small>Tout est prêt</small><h2>Votre séjour au pays, préparé depuis votre téléphone.</h2><p>Logement, chauffeur, courses : des voisins s'en occupent avant votre arrivée.</p></div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- Confiance -->
+<style>
+#confiance{padding:clamp(80px,12vw,150px) max(6vw,20px);background:var(--ink2)}
+#confiance h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch;margin:0 auto 46px;text-align:center}
+.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;max-width:1140px;margin:auto}
+.prom div{border:1px solid var(--line);border-radius:22px;padding:28px 26px;background:rgba(255,255,255,.03);opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.prom div.on{opacity:1;transform:none}.prom div:nth-child(2){transition-delay:.15s}.prom div:nth-child(3){transition-delay:.3s}
+.prom svg{width:34px;height:34px;color:var(--y);margin-bottom:16px}
+.prom h3{font-size:24px;margin-bottom:8px}.prom p{color:var(--mu)}
+</style>
+<section id="confiance">
+  <h2>Pensé pour que chacun soit rassuré.</h2>
+  <div class="prom">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><h3>On sait qui est qui</h3><p>Personne n'entre sur Kɔƒe sans qu'on sache qui il est, et chacun montre ce qu'il sait faire.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><h3>Le geste, une fois la tâche finie</h3><p>Vous le recevez dès que vous terminez.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><h3>On parle bien de vous</h3><p>Si vous êtes exemplaire, on le saura.</p></div>
+  </div>
+</section>
+
+<!-- Fin -->
+<style>
+#fin{min-height:100svh;background:var(--y);color:var(--ink);display:grid;place-items:center;text-align:center;padding:90px max(6vw,20px) calc(60px + env(safe-area-inset-bottom))}
+#fin img{width:96px;border-radius:22px;margin:0 auto 28px;box-shadow:0 16px 40px #0003}
+#fin h2{font-size:clamp(36px,7vw,80px);max-width:14ch;margin:auto}
+#fin p{font-size:19px;margin-top:18px}
+#fin .soon{display:inline-block;margin-top:30px;background:var(--ink);color:var(--y);font-weight:800;padding:16px 26px;border-radius:16px}
+#fin small{display:block;margin-top:40px;font-size:13px;opacity:.7}
+</style>
+<section id="fin">
+  <div>
+    <img src="img/logo-kope.png" alt="Logo Kɔƒe">
+    <h2>Comme au village, l'entraide entre voisins.</h2>
+    <p>En ville comme au village, au Togo.</p>
+    <span class="soon">Bientôt disponible</span>
+    <small>Maquette de travail : rien n'est publié sur kopetogo.com.</small>
+  </div>
+</section>
+
+<script>
+{
+const trades=[['metier-menuisier','Menuiserie'],['metier-coiffure','Coiffure'],['metier-electricien','Électricité'],['metier-cuisine','Cuisine'],['metier-macon','Maçonnerie'],['metier-soutien-scolaire','Soutien scolaire'],['metier-jardinage','Jardinage'],['metier-mecanique','Mécanique'],['metier-peintre','Peinture'],['metier-transport','Transport']];
+const card=t=>`<figure><img src="img/${t[0]}.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
+document.getElementById('track').innerHTML=trades.map(card).join('')+trades.map(card).join('');
+
+const bar=document.querySelector('#bar i');
+const scenes=[...document.querySelectorAll('[data-sticky]')];
+const prom=[...document.querySelectorAll('.prom div')];
+const set=(list,i)=>list.forEach((el,n)=>el.classList.toggle('on',n===i));
+const state=new Map();
+function frame(){
+  const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  bar.style.width=(max>0?scrollY/max*100:0)+'%';
+  for(const s of scenes){
+    const r=s.getBoundingClientRect(),len=s.offsetHeight-vh;
+    const p=Math.min(1,Math.max(0,-r.top/len));
+    s.style.setProperty('--p',p.toFixed(3));
+    if(s.id==='open'){[...s.querySelectorAll('h1 span')].forEach((el,i)=>el.classList.toggle('on',p>i*.18-.01));continue}
+    const caps=[...s.querySelectorAll('.cap')],n=caps.length;
+    const step=Math.min(n-1,Math.floor(p*n*0.999));
+    if(state.get(s)===step)continue;
+    state.set(s,step);
+    set(caps,step);
+    set([...s.querySelectorAll('.bgs img')],step);
+    set([...s.querySelectorAll('.dots i')],step);
+    const scr=[...s.querySelectorAll('.scr>div')];
+    if(scr.length){set(scr,Math.max(0,step-1));s.querySelector('.phone').classList.toggle('up',step>0)}
+  }
+  for(const el of prom){if(el.getBoundingClientRect().top<vh*.85)el.classList.add('on')}
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
+addEventListener('resize',frame);
+frame();
+}
+</script>
+</body>
+</html>
