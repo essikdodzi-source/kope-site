@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 #bar{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:rgba(255,255,255,.08)}
 #bar i{display:block;height:100%;width:0;background:var(--y)}
 .top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 14px;pointer-events:none}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-shadow:0 2px 14px #0008}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--w);background:rgba(15,15,12,.72);padding:4px 14px 4px 4px;border-radius:99px;backdrop-filter:blur(8px)}
 .brand img{width:34px;height:34px;border-radius:9px}
 .tag{font-size:13px;color:var(--ink);background:var(--y);padding:5px 11px;border-radius:99px;font-weight:600}
 </style>
@@ -56,10 +56,31 @@ img{display:block;max-width:100%}
   <div class="stick">
     <div>
       <img class="logo" src="img/logo-kope.png" alt="Logo Kɔƒe">
-      <h1><span>Au Togo,</span><span>personne ne doit rester</span><span class="y">seul dans la difficulté.</span></h1>
+      <h1><span class="ln">Au Togo,</span><span class="ln">personne ne doit rester</span><span class="ln y">seul dans la difficulté.</span></h1>
     </div>
     <div class="hint"><b></b>Faites défiler, l'histoire commence</div>
   </div>
+</section>
+
+
+<!-- Pourquoi Kɔƒe -->
+<style>
+#pourquoi{height:420vh}
+#pourquoi .stick{display:grid;align-content:center;padding:90px max(7vw,22px) 40px;background:linear-gradient(180deg,var(--ink) 0%,#17150b 100%)}
+#pourquoi .ln{display:block;max-width:30ch;font-size:clamp(20px,3.2vw,30px);line-height:1.4;font-weight:600;color:var(--w);opacity:.1;transform:translateY(10px);transition:opacity .7s,transform .7s;margin:0 0 .7em}
+#pourquoi .ln.on{opacity:1;transform:none}
+#pourquoi .ln b{color:var(--y)}
+#pourquoi .ln.big{font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.4em}
+@media (min-width:900px){#pourquoi .stick{padding-left:14vw}}
+</style>
+<section class="scene" id="pourquoi" data-sticky>
+  <div class="stick"><div>
+    <p class="ln">À deux pas de vous, un jeune n'a rien mangé aujourd'hui. Il veut étudier, mais il n'a pas de quoi acheter ses livres.</p>
+    <p class="ln">Une maman, seule avec ses enfants, cherche de quoi les nourrir.</p>
+    <p class="ln">Confiez-leur une course, un linge à laver, le balayage de votre devanture. <b>C'est peu pour vous. Pour eux, c'est déjà beaucoup.</b></p>
+    <p class="ln">Au lieu de donner et de repartir, vous confiez une tâche. La personne est aidée, et elle garde sa fierté.</p>
+    <p class="ln big">Ici, personne ne porte seul ce qui pèse.</p>
+  </div></div>
 </section>
 
 <!-- L'histoire d'Afi -->
@@ -165,6 +186,60 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
+
+<!-- Côté voisin qui aide -->
+<style>#aider{height:620vh}#courses{height:620vh}#sejour{height:620vh}
+.prof{display:flex;align-items:center;gap:.7em}.prof .av{width:3.2em;height:3.2em;font-size:1.1em}
+.chips{display:flex;flex-wrap:wrap;gap:.35em}.chips span{background:#ece8dc;border-radius:99px;padding:.25em .65em;font-size:.82em;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em}.grid3 img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.5em}
+.big{font-size:2.1em;font-weight:800;letter-spacing:-.03em;text-align:center}
+.code{display:flex;justify-content:center;gap:.4em}.code b{width:2.2em;height:2.6em;display:grid;place-items:center;background:var(--ink);color:var(--y);border-radius:.5em;font-size:1.2em}
+</style>
+<section class="scene" id="aider" data-sticky>
+  <div class="stick">
+    <div class="bgs">
+      <img class="on" src="img/porteur-sacs.webp" alt="">
+      <img src="img/menage-terrasse.webp" alt="">
+      <img src="img/demenagement-colis.webp" alt="">
+      <img src="img/champ-houe.webp" alt="">
+      <img src="img/cuisine-maison.webp" alt="">
+    </div>
+    <div class="veil"></div>
+    <div class="stage">
+      <div class="caps">
+        <div class="cap on"><small>Wò tamesusuwo</small><h2>Et si c'était vous qui aidiez ?</h2><p>Sans qualification ni diplôme, vous pouvez recevoir un petit geste chaque jour, simplement en donnant un coup de main.</p></div>
+        <div class="cap"><small>Dans votre entourage</small><h2>Une tâche à deux rues de chez vous.</h2><p>Les tâches confiées près de vous arrivent sur votre téléphone. Vous proposez votre aide en un geste.</p></div>
+        <div class="cap"><small>Votre vitrine</small><h2>Vos réalisations parlent pour vous.</h2><p>Photos et vidéos de votre travail, vos savoir-faire, les tâches accomplies : chacun voit ce que vous savez faire.</p></div>
+        <div class="cap"><small>Jour après jour</small><h2>Ce que j'ai reçu.</h2><p>Chaque geste reçu est noté, avec son reçu. Vous voyez ce que vous avez construit.</p></div>
+        <div class="cap"><small>Et le plus beau</small><h2>On parle bien de vous.</h2><p>Si vous êtes exemplaire, on le saura. Et on vous confiera davantage.</p></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="phwrap"><div class="phone" aria-label="Écran de l'appli Kɔƒe"><div class="scr">
+        <div class="on"><span class="chip">Tâches à prendre</span><h4>Dans votre entourage</h4>
+          <div class="aid"><span class="av">🧺</span><div><b>Laver le linge</b><span>Bè · 300 m</span></div><em>2 000</em></div>
+          <div class="aid"><span class="av">📦</span><div><b>Porter des colis</b><span>Bè · 150 m</span></div><em>3 000</em></div>
+          <div class="aid"><span class="av">🧹</span><div><b>Balayer une cour</b><span>Bè · 450 m</span></div><em>1 500</em></div>
+          <div class="btn y">Proposer mon aide</div></div>
+        <div><div class="prof"><span class="av">K</span><div><h4>Kodjo</h4><span class="lbl">Bè, Lomé · identité vérifiée</span></div></div>
+          <div class="chips"><span>Menuiserie</span><span>Peinture</span><span>Déménagement</span></div>
+          <div class="lbl">Mes réalisations</div>
+          <div class="grid3"><img src="img/metier-menuisier.webp" alt=""><img src="img/metier-peintre.webp" alt=""><img src="img/metier-demenageur.webp" alt=""><img src="img/metier-macon.webp" alt=""><img src="img/metier-toiture.webp" alt=""><img src="img/metier-electricien.webp" alt=""></div>
+          <div class="row"><span>Tâches accomplies</span><b>42</b></div></div>
+        <div><span class="chip">Geste</span><h4>Ce que j'ai reçu</h4>
+          <div class="row"><span>Porte de cuisine</span><b>6 000 FCFA</b></div>
+          <div class="row"><span>Étagère</span><b>4 500 FCFA</b></div>
+          <div class="row"><span>Déménagement</span><b>10 000 FCFA</b></div>
+          <div class="row"><span>Peinture d'un portail</span><b>8 000 FCFA</b></div>
+          <div class="btn o">Historique des transactions</div></div>
+        <div><div class="ok">★</div><h4 style="text-align:center">On parle bien de vous</h4>
+          <p style="text-align:center">Afi vous recommande. Trois nouvelles tâches vous attendent dans votre entourage.</p>
+          <div class="btn">Voir les tâches</div></div>
+      </div></div></div>
+    </div>
+    <span class="note">Scène d'illustration : prénoms et montants inventés.</span>
+  </div>
+</section>
+
 <!-- Savoir-faire -->
 <style>
 #savoir{background:var(--y);color:var(--ink);padding:clamp(70px,11vw,140px) 0}
@@ -182,6 +257,76 @@ img{display:block;max-width:100%}
 <section id="savoir">
   <div class="in"><h2>Chacun sait faire quelque chose.</h2><p>Un savoir-faire, un peu de temps : c'est assez pour aider un voisin. Et un jour, c'est lui qui vous aidera.</p></div>
   <div class="reel"><div class="track" id="track"></div></div>
+</section>
+
+
+<!-- Courses et commerces -->
+<section class="scene" id="courses" data-sticky>
+  <div class="stick">
+    <div class="bgs">
+      <img class="on" src="img/courses-commissionnaire.webp" alt="">
+      <img src="img/client-demande.webp" alt="">
+      <img src="img/courses-commissionnaire.webp" alt="">
+      <img src="img/demenagement-colis.webp" alt="">
+      <img src="img/gain-recu.webp" alt="">
+    </div>
+    <div class="veil"></div>
+    <div class="stage">
+      <div class="caps">
+        <div class="cap on"><small>Courses pour moi</small><h2>Le marché, le ciment, un colis.</h2><p>Un voisin achète et vous livre. Le geste pour la course est à part, convenu ensemble.</p></div>
+        <div class="cap"><small>Au commerce</small><h2>La facture, en photo.</h2><p>Le voisin qui fait la course envoie la facture, le montant et le nom du commerce.</p></div>
+        <div class="cap"><small>Sans intermédiaire</small><h2>Vous réglez le commerce directement.</h2><p>Puis le voisin vous envoie le reçu du commerce. Vous le voyez avant le départ.</p></div>
+        <div class="cap"><small>À la porte</small><h2>Une photo et un code.</h2><p>La personne qui reçoit donne son code. Rien n'est remis à quelqu'un d'autre.</p></div>
+        <div class="cap"><small>Les commerces du quartier</small><h2>Commander chez un commerce vérifié.</h2><p>Facture, reçu, remise avec photo et code : chaque commande est suivie du début à la fin.</p></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="phwrap"><div class="phone" aria-label="Écran de l'appli Kɔƒe"><div class="scr">
+        <div class="on"><span class="chip">Facture</span>
+          <div class="proof"><img src="img/courses-commissionnaire.webp" alt=""></div>
+          <div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div>
+          <div class="row"><span>Montant</span><b>12 500 FCFA</b></div>
+          <div class="btn">Voir la facture</div></div>
+        <div><span class="chip">Reçu du commerce</span><div class="ok">✓</div>
+          <h4 style="text-align:center">Reçu envoyé par Yawa</h4>
+          <div class="row"><span>Boutique Mawuena</span><b>12 500 FCFA</b></div>
+          <div class="btn y">J'ai vu le reçu</div></div>
+        <div><span class="chip">Remise</span><h4>Code de remise</h4>
+          <div class="code"><b>4</b><b>7</b><b>1</b><b>9</b></div>
+          <p>Donnez ce code à Yawa quand elle arrive, pas avant.</p>
+          <div class="btn">Suivre la course</div></div>
+        <div><span class="chip">Mes commandes</span><h4>Commande prête</h4>
+          <div class="row"><span>Facture</span><b>F-0248</b></div>
+          <div class="row"><span>Reçu</span><b>R-0248</b></div>
+          <div class="row"><span>Remise</span><b>photo + code</b></div>
+          <div class="btn y">J'ai bien reçu</div></div>
+      </div></div></div>
+    </div>
+    <span class="note">Scène d'illustration : prénoms et montants inventés.</span>
+  </div>
+</section>
+
+<!-- Tout reste écrit -->
+<style>
+#traces{padding:clamp(80px,12vw,150px) max(6vw,20px);background:var(--w);color:var(--ink)}
+#traces h2{font-size:clamp(32px,5.5vw,60px);max-width:15ch}
+#traces .sub{font-size:19px;max-width:44ch;margin:14px 0 40px;color:#4b4a44}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;max-width:1140px}
+.doc{background:#fff;border-radius:6px;padding:22px 22px 26px;box-shadow:0 1px 0 #e3dfd3,0 18px 40px rgba(20,18,10,.12);transform:rotate(var(--r));opacity:0;translate:0 30px;transition:opacity .8s,translate .8s}
+.doc.on{opacity:1;translate:0 0}
+.doc header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.doc header img{width:30px;border-radius:7px}.doc header b{font-size:13px}
+.doc h3{font-size:20px;margin-bottom:10px}
+.doc .row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px dashed #d8d3c4;padding:6px 0}
+.doc .row b{white-space:nowrap}
+</style>
+<section id="traces">
+  <h2>Chaque geste laisse une trace.</h2>
+  <p class="sub">L'entente, les preuves en photo, les factures et les reçus restent dans le dossier de chaque tâche. Personne n'a à se souvenir de rien.</p>
+  <div class="docs">
+    <div class="doc" style="--r:-1.2deg"><header><img src="img/logo-kope.png" alt=""><b>F-0248</b></header><h3>Facture du commerce</h3><div class="row"><span>Riz, huile, savon</span><b>12 500 FCFA</b></div><div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div></div>
+    <div class="doc" style="--r:.8deg"><header><img src="img/logo-kope.png" alt=""><b>KOP-GG</b></header><h3>Geste gardé</h3><div class="row"><span>Porte de cuisine</span><b>6 000 FCFA</b></div><div class="row"><span>Remis</span><b>une fois la tâche finie</b></div></div>
+    <div class="doc" style="--r:-.5deg"><header><img src="img/logo-kope.png" alt=""><b>KOP-GR</b></header><h3>Geste remis</h3><div class="row"><span>À Kodjo</span><b>tâche accomplie</b></div><div class="row"><span>Preuve</span><b>photo jointe</b></div></div>
+  </div>
 </section>
 
 <!-- Village et Kɔme -->
@@ -204,16 +349,63 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="scene duo" id="sejour" data-sticky>
+<section class="scene" id="sejour" data-sticky>
   <div class="stick">
-    <div class="bgs"><img class="on" src="img/sejour-aeroport.webp" alt=""><img src="img/sejour-logement.webp" alt=""></div>
+    <div class="bgs">
+      <img class="on" src="img/sejour-aeroport.webp" alt="">
+      <img src="img/sejour-aeroport.webp" alt="">
+      <img src="img/sejour-logement.webp" alt="">
+      <img src="img/village-transport.webp" alt="">
+      <img src="img/village-entraide.webp" alt="">
+    </div>
     <div class="veil"></div>
-    <div class="stage"><div class="caps">
-      <div class="cap on"><small>De l'étranger</small><h2>Kossi rentre au pays en août.</h2><p>Un chauffeur l'attend à l'aéroport. Il le sait déjà depuis Paris.</p></div>
-      <div class="cap"><small>Tout est prêt</small><h2>Votre séjour au pays, préparé depuis votre téléphone.</h2><p>Logement, chauffeur, courses : des voisins s'en occupent avant votre arrivée.</p></div>
-      <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-    </div></div>
+    <div class="stage">
+      <div class="caps">
+        <div class="cap on"><small>De l'étranger</small><h2>Kossi rentre au pays en août.</h2><p>Il prépare tout depuis Paris, avec des voisins de Lomé.</p></div>
+        <div class="cap"><small>À l'arrivée</small><h2>Quelqu'un l'attend à l'aéroport.</h2><p>Le chauffeur indique « Je suis arrivé », avec la photo du véhicule. Kossi sait qui chercher.</p></div>
+        <div class="cap"><small>Logement</small><h2>Un toit, réservé avant de partir.</h2><p>Chambre, studio ou maison, à la nuit ou au mois, avec photos et vidéos.</p></div>
+        <div class="cap"><small>Pendant le séjour</small><h2>Une voiture, avec ou sans chauffeur.</h2><p>Pour aller au village, voir la famille, faire les courses pour ses proches.</p></div>
+        <div class="cap"><small>Tout est prêt</small><h2>Votre séjour au pays, préparé depuis votre téléphone.</h2><p>Et pour vos voisins, c'est une belle occupation.</p></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="phwrap"><div class="phone" aria-label="Écran de l'appli Kɔƒe"><div class="scr">
+        <div class="on"><span class="chip">Mission en cours</span><h4>Chauffeur à l'aéroport</h4>
+          <div class="proof"><img src="img/sejour-aeroport.webp" alt=""></div>
+          <p><b>Komlan est arrivé.</b> Il vous attend à la sortie, avec la photo de son véhicule.</p>
+          <div class="btn y">Je suis à bord</div></div>
+        <div><span class="chip">Logement</span>
+          <div class="proof"><img src="img/sejour-logement.webp" alt=""></div>
+          <div class="row"><span>Studio meublé · Bè</span><b>5 nuits</b></div>
+          <div class="row"><span>Geste</span><b>75 000 FCFA</b></div>
+          <div class="btn">Réserver</div><div class="btn o">Proposer un autre geste</div></div>
+        <div><span class="chip">Location</span><h4>Voiture avec chauffeur</h4>
+          <div class="row"><span>Places</span><b>5 · climatisée</b></div>
+          <div class="row"><span>Pièces vérifiées</span><b>permis, assurance</b></div>
+          <div class="row"><span>Durée</span><b>10 jours</b></div>
+          <div class="btn">Réserver</div></div>
+        <div><span class="chip">Mon séjour</span><h4>Lomé · 3 au 24 août</h4>
+          <div class="row"><span>✓ Chauffeur à l'aéroport</span><b>3 août</b></div>
+          <div class="row"><span>✓ Studio à Bè</span><b>5 nuits</b></div>
+          <div class="row"><span>✓ Voiture</span><b>10 jours</b></div>
+          <div class="row"><span>Courses pour maman</span><b>en cours</b></div></div>
+      </div></div></div>
+    </div>
+    <span class="note">Scène d'illustration : prénoms et montants inventés.</span>
   </div>
+</section>
+
+<!-- Pays -->
+<style>
+#pays{background:var(--ink2);padding:clamp(70px,11vw,140px) 0}
+#pays .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 36px}
+#pays h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch}#pays p{color:var(--mu);font-size:19px;margin-top:12px;max-width:42ch}
+#pays .track{animation-duration:45s}
+#pays figure{width:clamp(220px,30vw,320px);background:#25241d}
+#pays figure img{aspect-ratio:16/10}
+</style>
+<section id="pays">
+  <div class="in"><h2>Le Togo d'abord. Puis chez nos voisins.</h2><p>Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana : une seule appli, la monnaie de chaque pays.</p></div>
+  <div class="reel"><div class="track" id="track2"></div></div>
 </section>
 
 <!-- Confiance -->
@@ -256,13 +448,16 @@ img{display:block;max-width:100%}
 
 <script>
 {
-const trades=[['metier-menuisier','Menuiserie'],['metier-coiffure','Coiffure'],['metier-electricien','Électricité'],['metier-cuisine','Cuisine'],['metier-macon','Maçonnerie'],['metier-soutien-scolaire','Soutien scolaire'],['metier-jardinage','Jardinage'],['metier-mecanique','Mécanique'],['metier-peintre','Peinture'],['metier-transport','Transport']];
+const trades=[['metier-menuisier','Menuiserie'],['metier-coiffure','Coiffure'],['metier-electricien','Électricité'],['metier-cuisine','Cuisine'],['metier-macon','Maçonnerie'],['metier-soutien-scolaire','Soutien scolaire'],['metier-jardinage','Jardinage'],['metier-mecanique','Mécanique'],['metier-peintre','Peinture'],['metier-transport','Transport'],['metier-coiffeuse','Tresses'],['metier-courses','Courses'],['metier-demenageur','Déménagement'],['metier-lessive-cour','Lessive'],['metier-toiture','Toiture'],['metier-agente-menage','Ménage']];
 const card=t=>`<figure><img src="img/${t[0]}.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
 document.getElementById('track').innerHTML=trades.map(card).join('')+trades.map(card).join('');
+const pays=[['benin','Bénin'],['burkina-faso','Burkina Faso'],['cote-divoire',"Côte d'Ivoire"],['senegal','Sénégal'],['ghana','Ghana']];
+const pc=t=>`<figure><img src="img/aeroport-${t[0]}-800.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
+document.getElementById('track2').innerHTML=pays.map(pc).join('')+pays.map(pc).join('');
 
 const bar=document.querySelector('#bar i');
 const scenes=[...document.querySelectorAll('[data-sticky]')];
-const prom=[...document.querySelectorAll('.prom div')];
+const prom=[...document.querySelectorAll('.prom div,.doc')];
 const set=(list,i)=>list.forEach((el,n)=>el.classList.toggle('on',n===i));
 const state=new Map();
 function frame(){
@@ -272,7 +467,7 @@ function frame(){
     const r=s.getBoundingClientRect(),len=s.offsetHeight-vh;
     const p=Math.min(1,Math.max(0,-r.top/len));
     s.style.setProperty('--p',p.toFixed(3));
-    if(s.id==='open'){[...s.querySelectorAll('h1 span')].forEach((el,i)=>el.classList.toggle('on',p>i*.18-.01));continue}
+    const lines=[...s.querySelectorAll('.ln')];if(lines.length){lines.forEach((el,i)=>el.classList.toggle('on',p>i/lines.length*.85-.01));continue}
     const caps=[...s.querySelectorAll('.cap')],n=caps.length;
     const step=Math.min(n-1,Math.floor(p*n*0.999));
     if(state.get(s)===step)continue;
