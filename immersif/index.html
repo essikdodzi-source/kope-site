@@ -36,7 +36,7 @@ img{display:block;max-width:100%}
 .tag{font-size:13px;color:var(--ink);background:var(--y);padding:5px 11px;border-radius:99px;font-weight:600}
 </style>
 <div id="bar"><i></i></div>
-<header class="top"><div class="brand"><img src="img/logo-kope.png" alt="">Kɔƒe</div><span class="tag">Maquette</span></header>
+<header class="top"><div class="brand"><img src="img/logo-kope.png" alt="">Kɔƒe</div><a class="join" href="https://wa.me/212636371063?text=Bonjour%20K%C9%94%C6%92e%2C%20je%20veux%20installer%20K%C9%94%C6%92e." target="_blank" rel="noopener">Rejoindre</a></header>
 
 <!-- Ouverture -->
 <style>
@@ -87,8 +87,12 @@ img{display:block;max-width:100%}
 <style>
 #story{height:760vh}
 .bgs,.bgs img{position:absolute;inset:0;width:100%;height:100%}
-.bgs img{object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s ease,transform 7s ease-out}
-.bgs img.on{opacity:1;transform:scale(1.02)}
+.bgs img{object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s ease;will-change:transform,opacity;backface-visibility:hidden}
+/* Recul de la photo : une animation relancée à chaque arrivée (plus fiable qu'une transition), gardée
+   même si le téléphone demande moins d'animations : elle est lente et douce (8 déc.). */
+.bgs img.on{opacity:1;animation:recul 7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes recul{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.bgs img.on{animation:recul 7s cubic-bezier(.2,.7,.3,1) forwards!important;opacity:1}}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.94) 0%,rgba(10,10,8,.78) 30%,rgba(10,10,8,.35) 55%,rgba(10,10,8,.6) 80%,rgba(10,10,8,.94) 100%)}
 .stage{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr;padding:calc(78px + env(safe-area-inset-top)) max(6vw,20px) calc(18px + env(safe-area-inset-bottom));gap:12px}
 .caps{position:relative;min-height:11em}
@@ -133,7 +137,7 @@ img{display:block;max-width:100%}
 <section class="scene" id="story" data-sticky>
   <div class="stick">
     <div class="bgs">
-      <img class="on" src="img/quartier-entraide.webp" alt="">
+      <img src="img/quartier-entraide.webp" alt="">
       <img src="img/client-demande.webp" alt="">
       <img src="img/cuisiniere-proposition.webp" alt="">
       <img src="img/accord-menuisier.webp" alt="">
@@ -158,18 +162,18 @@ img{display:block;max-width:100%}
               <div><div class="lbl">Ce qu'il faut faire</div><div class="fld">Réparer la porte de la cuisine</div></div>
               <div><div class="lbl">Savoir-faire</div><div class="fld">Menuiserie</div></div>
               <div><div class="lbl">Où et quand</div><div class="fld">Bè, Lomé · aujourd'hui, 16 h</div></div>
-              <div><div class="lbl">Geste envisagé</div><div class="fld">5 000 FCFA</div></div>
+              <div><div class="lbl">Geste envisagé</div><div class="fld">Selon vos moyens</div></div>
               <div class="btn">Confier la tâche</div></div>
             <div><span class="chip">Ma tâche</span><h4>3 aides proposées</h4>
-              <div class="aid"><span class="av">K</span><div><b>Kodjo</b><span>Menuisier · 600 m</span></div><em>6 000</em></div>
-              <div class="aid"><span class="av">Y</span><div><b>Yao</b><span>Menuisier · 1,2 km</span></div><em>5 000</em></div>
-              <div class="aid"><span class="av">M</span><div><b>Mawuli</b><span>Menuisier · 2 km</span></div><em>7 000</em></div>
+              <div class="aid"><span class="av">K</span><div><b>Kodjo</b><span>Menuisier · 600 m</span></div><em>✓</em></div>
+              <div class="aid"><span class="av">Y</span><div><b>Yao</b><span>Menuisier · 1,2 km</span></div><em>✓</em></div>
+              <div class="aid"><span class="av">M</span><div><b>Mawuli</b><span>Menuisier · 2 km</span></div><em>✓</em></div>
               <div class="btn">Choisir Kodjo</div></div>
             <div><span class="chip">Vers l'entente</span><h4>Entente avec Kodjo</h4>
               <div class="row"><span>Tâche</span><b>Porte de cuisine</b></div>
               <div class="row"><span>Quand</span><b>Aujourd'hui, 16 h</b></div>
-              <div class="row"><span>Geste convenu</span><b>6 000 FCFA</b></div>
-              <div class="btn y">Faire mon geste · 6 000 FCFA</div></div>
+              <div class="row"><span>Geste</span><b>convenu ensemble</b></div>
+              <div class="btn y">Faire mon geste</div></div>
             <div><span class="chip">Tâche accomplie à confirmer</span>
               <div class="proof"><img src="img/travail-confirme.webp" alt="Photo de la tâche accomplie"></div>
               <p>Kodjo a terminé. Regardez la photo, puis confirmez.</p>
@@ -198,7 +202,7 @@ img{display:block;max-width:100%}
 <section class="scene" id="aider" data-sticky>
   <div class="stick">
     <div class="bgs">
-      <img class="on" src="img/porteur-sacs.webp" alt="">
+      <img src="img/porteur-sacs.webp" alt="">
       <img src="img/menage-terrasse.webp" alt="">
       <img src="img/demenagement-colis.webp" alt="">
       <img src="img/champ-houe.webp" alt="">
@@ -207,30 +211,30 @@ img{display:block;max-width:100%}
     <div class="veil"></div>
     <div class="stage">
       <div class="caps">
-        <div class="cap on"><small>Wò tamesusuwo</small><h2>Et si c'était vous qui aidiez ?</h2><p>Sans qualification ni diplôme, vous pouvez recevoir un petit geste chaque jour, simplement en donnant un coup de main.</p></div>
+        <div class="cap on"><small>Wò tamesusuwo</small><h2>Et si c'était vous qui aidiez ?</h2><p>Sans qualification ni diplôme, un coup de main suffit pour être utile à son quartier.</p></div>
         <div class="cap"><small>Dans votre entourage</small><h2>Une tâche à deux rues de chez vous.</h2><p>Les tâches confiées près de vous arrivent sur votre téléphone. Vous proposez votre aide en un geste.</p></div>
         <div class="cap"><small>Votre vitrine</small><h2>Vos réalisations parlent pour vous.</h2><p>Photos et vidéos de votre travail, vos savoir-faire, les tâches accomplies : chacun voit ce que vous savez faire.</p></div>
-        <div class="cap"><small>Jour après jour</small><h2>Ce que j'ai reçu.</h2><p>Chaque geste reçu est noté, avec son reçu. Vous voyez ce que vous avez construit.</p></div>
+        <div class="cap"><small>Jour après jour</small><h2>Une place dans le quartier.</h2><p>Chaque tâche accomplie se voit. Les voisins vous connaissent, et pensent à vous.</p></div>
         <div class="cap"><small>Et le plus beau</small><h2>On parle bien de vous.</h2><p>Si vous êtes exemplaire, on le saura. Et on vous confiera davantage.</p></div>
         <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="phwrap"><div class="phone" aria-label="Écran de l'appli Kɔƒe"><div class="scr">
         <div class="on"><span class="chip">Tâches à prendre</span><h4>Dans votre entourage</h4>
-          <div class="aid"><span class="av">🧺</span><div><b>Laver le linge</b><span>Bè · 300 m</span></div><em>2 000</em></div>
-          <div class="aid"><span class="av">📦</span><div><b>Porter des colis</b><span>Bè · 150 m</span></div><em>3 000</em></div>
-          <div class="aid"><span class="av">🧹</span><div><b>Balayer une cour</b><span>Bè · 450 m</span></div><em>1 500</em></div>
+          <div class="aid"><span class="av">🧺</span><div><b>Laver le linge</b><span>Bè · 300 m</span></div><em>›</em></div>
+          <div class="aid"><span class="av">📦</span><div><b>Porter des colis</b><span>Bè · 150 m</span></div><em>›</em></div>
+          <div class="aid"><span class="av">🧹</span><div><b>Balayer une cour</b><span>Bè · 450 m</span></div><em>›</em></div>
           <div class="btn y">Proposer mon aide</div></div>
         <div><div class="prof"><span class="av">K</span><div><h4>Kodjo</h4><span class="lbl">Bè, Lomé · identité vérifiée</span></div></div>
           <div class="chips"><span>Menuiserie</span><span>Peinture</span><span>Déménagement</span></div>
           <div class="lbl">Mes réalisations</div>
           <div class="grid3"><img src="img/metier-menuisier.webp" alt=""><img src="img/metier-peintre.webp" alt=""><img src="img/metier-demenageur.webp" alt=""><img src="img/metier-macon.webp" alt=""><img src="img/metier-toiture.webp" alt=""><img src="img/metier-electricien.webp" alt=""></div>
           <div class="row"><span>Tâches accomplies</span><b>42</b></div></div>
-        <div><span class="chip">Geste</span><h4>Ce que j'ai reçu</h4>
-          <div class="row"><span>Porte de cuisine</span><b>6 000 FCFA</b></div>
-          <div class="row"><span>Étagère</span><b>4 500 FCFA</b></div>
-          <div class="row"><span>Déménagement</span><b>10 000 FCFA</b></div>
-          <div class="row"><span>Peinture d'un portail</span><b>8 000 FCFA</b></div>
-          <div class="btn o">Historique des transactions</div></div>
+        <div><span class="chip">Mes tâches</span><h4>Tâches accomplies</h4>
+          <div class="row"><span>Porte de cuisine · Afi</span><b>✓</b></div>
+          <div class="row"><span>Étagère · Ama</span><b>✓</b></div>
+          <div class="row"><span>Déménagement · Yawo</span><b>✓</b></div>
+          <div class="row"><span>Portail · Mensah</span><b>✓</b></div>
+          <div class="btn o">Mes réalisations</div></div>
         <div><div class="ok">★</div><h4 style="text-align:center">On parle bien de vous</h4>
           <p style="text-align:center">Afi vous recommande. Trois nouvelles tâches vous attendent dans votre entourage.</p>
           <div class="btn">Voir les tâches</div></div>
@@ -246,13 +250,19 @@ img{display:block;max-width:100%}
 #savoir .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 40px}
 #savoir h2{font-size:clamp(34px,6.5vw,72px);max-width:13ch}
 #savoir p{font-size:19px;max-width:40ch;margin-top:14px}
-.reel{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:left 55s linear infinite}
-.reel:hover .track,.reel:active .track{animation-play-state:paused}
+.reel{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab}.reel::-webkit-scrollbar{display:none}
+.track{display:flex;gap:14px;width:max-content;padding:0 max(6vw,20px)}
+.track figure{cursor:zoom-in;transition:transform .25s}.track figure:active{transform:scale(.97)}
 .track figure{margin:0;width:clamp(170px,22vw,240px);flex:none;background:var(--ink);color:var(--w);border-radius:18px;overflow:hidden}
 .track img{width:100%;aspect-ratio:9/8;object-fit:cover}
 .track figcaption{padding:10px 14px 13px;font-weight:600}
-@keyframes left{to{transform:translateX(-50%)}}
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(10,10,8,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#zoom.on{display:flex;animation:zin .25s ease}
+#zoom img{max-width:100%;max-height:78svh;border-radius:16px;box-shadow:0 30px 80px #000}
+#zoom p{color:var(--w);font-weight:800;font-size:20px;margin-top:16px}
+#zoom button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--y);color:var(--ink);font-size:22px;font-weight:800}
+#zoom .nav{position:static;width:auto;height:auto;background:none;color:var(--mu);font-size:15px;margin-top:10px}
+@keyframes zin{from{opacity:0;transform:scale(.97)}}
 </style>
 <section id="savoir">
   <div class="in"><h2>Chacun sait faire quelque chose.</h2><p>Un savoir-faire, un peu de temps : c'est assez pour aider un voisin. Et un jour, c'est lui qui vous aidera.</p></div>
@@ -264,7 +274,7 @@ img{display:block;max-width:100%}
 <section class="scene" id="courses" data-sticky>
   <div class="stick">
     <div class="bgs">
-      <img class="on" src="img/courses-commissionnaire.webp" alt="">
+      <img src="img/courses-commissionnaire.webp" alt="">
       <img src="img/client-demande.webp" alt="">
       <img src="img/courses-commissionnaire.webp" alt="">
       <img src="img/demenagement-colis.webp" alt="">
@@ -275,7 +285,7 @@ img{display:block;max-width:100%}
       <div class="caps">
         <div class="cap on"><small>Courses pour moi</small><h2>Le marché, le ciment, un colis.</h2><p>Un voisin achète et vous livre. Le geste pour la course est à part, convenu ensemble.</p></div>
         <div class="cap"><small>Au commerce</small><h2>La facture, en photo.</h2><p>Le voisin qui fait la course envoie la facture, le montant et le nom du commerce.</p></div>
-        <div class="cap"><small>Sans intermédiaire</small><h2>Vous réglez le commerce directement.</h2><p>Puis le voisin vous envoie le reçu du commerce. Vous le voyez avant le départ.</p></div>
+        <div class="cap"><small>Sans intermédiaire</small><h2>Avec le commerce, directement.</h2><p>Puis le voisin vous envoie le reçu du commerce. Vous le voyez avant le départ.</p></div>
         <div class="cap"><small>À la porte</small><h2>Une photo et un code.</h2><p>La personne qui reçoit donne son code. Rien n'est remis à quelqu'un d'autre.</p></div>
         <div class="cap"><small>Les commerces du quartier</small><h2>Commander chez un commerce vérifié.</h2><p>Facture, reçu, remise avec photo et code : chaque commande est suivie du début à la fin.</p></div>
         <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -284,11 +294,11 @@ img{display:block;max-width:100%}
         <div class="on"><span class="chip">Facture</span>
           <div class="proof"><img src="img/courses-commissionnaire.webp" alt=""></div>
           <div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div>
-          <div class="row"><span>Montant</span><b>12 500 FCFA</b></div>
+          <div class="row"><span>Articles</span><b>riz, huile, savon</b></div>
           <div class="btn">Voir la facture</div></div>
         <div><span class="chip">Reçu du commerce</span><div class="ok">✓</div>
           <h4 style="text-align:center">Reçu envoyé par Yawa</h4>
-          <div class="row"><span>Boutique Mawuena</span><b>12 500 FCFA</b></div>
+          <div class="row"><span>Boutique Mawuena</span><b>reçu en photo</b></div>
           <div class="btn y">J'ai vu le reçu</div></div>
         <div><span class="chip">Remise</span><h4>Code de remise</h4>
           <div class="code"><b>4</b><b>7</b><b>1</b><b>9</b></div>
@@ -320,11 +330,11 @@ img{display:block;max-width:100%}
 .doc .row b{white-space:nowrap}
 </style>
 <section id="traces">
-  <h2>Chaque geste laisse une trace.</h2>
+  <h2>Tout est écrit, rien n'est caché.</h2>
   <p class="sub">L'entente, les preuves en photo, les factures et les reçus restent dans le dossier de chaque tâche. Personne n'a à se souvenir de rien.</p>
   <div class="docs">
-    <div class="doc" style="--r:-1.2deg"><header><img src="img/logo-kope.png" alt=""><b>F-0248</b></header><h3>Facture du commerce</h3><div class="row"><span>Riz, huile, savon</span><b>12 500 FCFA</b></div><div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div></div>
-    <div class="doc" style="--r:.8deg"><header><img src="img/logo-kope.png" alt=""><b>KOP-GG</b></header><h3>Geste gardé</h3><div class="row"><span>Porte de cuisine</span><b>6 000 FCFA</b></div><div class="row"><span>Remis</span><b>une fois la tâche finie</b></div></div>
+    <div class="doc" style="--r:-1.2deg"><header><img src="img/logo-kope.png" alt=""><b>F-0248</b></header><h3>Facture du commerce</h3><div class="row"><span>Riz, huile, savon</span><b>en photo</b></div><div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div></div>
+    <div class="doc" style="--r:.8deg"><header><img src="img/logo-kope.png" alt=""><b>KOP-GG</b></header><h3>Geste gardé</h3><div class="row"><span>Porte de cuisine</span><b>remis une fois la tâche finie</b></div><div class="row"><span>Entente</span><b>avec Kodjo</b></div></div>
     <div class="doc" style="--r:-.5deg"><header><img src="img/logo-kope.png" alt=""><b>KOP-GR</b></header><h3>Geste remis</h3><div class="row"><span>À Kodjo</span><b>tâche accomplie</b></div><div class="row"><span>Preuve</span><b>photo jointe</b></div></div>
   </div>
 </section>
@@ -339,7 +349,7 @@ img{display:block;max-width:100%}
 </style>
 <section class="scene duo" id="village" data-sticky>
   <div class="stick">
-    <div class="bgs"><img class="on" src="img/village-entraide.webp" alt=""><img src="img/recolte-cacao.webp" alt=""></div>
+    <div class="bgs"><img src="img/village-entraide.webp" alt=""><img src="img/recolte-cacao.webp" alt=""></div>
     <div class="veil"></div>
     <div class="stage"><div class="caps">
       <div class="cap on"><small>Au village aussi</small><h2>La force du village, à portée de téléphone.</h2><p>Les récoltes, les toits, les transports : on s'est toujours aidés. Maintenant, on se trouve plus vite.</p></div>
@@ -352,7 +362,7 @@ img{display:block;max-width:100%}
 <section class="scene" id="sejour" data-sticky>
   <div class="stick">
     <div class="bgs">
-      <img class="on" src="img/sejour-aeroport.webp" alt="">
+      <img src="img/sejour-aeroport.webp" alt="">
       <img src="img/sejour-aeroport.webp" alt="">
       <img src="img/sejour-logement.webp" alt="">
       <img src="img/village-transport.webp" alt="">
@@ -376,7 +386,7 @@ img{display:block;max-width:100%}
         <div><span class="chip">Logement</span>
           <div class="proof"><img src="img/sejour-logement.webp" alt=""></div>
           <div class="row"><span>Studio meublé · Bè</span><b>5 nuits</b></div>
-          <div class="row"><span>Geste</span><b>75 000 FCFA</b></div>
+          <div class="row"><span>Photos et vidéos</span><b>du logement</b></div>
           <div class="btn">Réserver</div><div class="btn o">Proposer un autre geste</div></div>
         <div><span class="chip">Location</span><h4>Voiture avec chauffeur</h4>
           <div class="row"><span>Places</span><b>5 · climatisée</b></div>
@@ -399,12 +409,12 @@ img{display:block;max-width:100%}
 #pays{background:var(--ink2);padding:clamp(70px,11vw,140px) 0}
 #pays .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 36px}
 #pays h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch}#pays p{color:var(--mu);font-size:19px;margin-top:12px;max-width:42ch}
-#pays .track{animation-duration:45s}
+
 #pays figure{width:clamp(220px,30vw,320px);background:#25241d}
 #pays figure img{aspect-ratio:16/10}
 </style>
 <section id="pays">
-  <div class="in"><h2>Le Togo d'abord. Puis chez nos voisins.</h2><p>Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana : une seule appli, la monnaie de chaque pays.</p></div>
+  <div class="in"><h2>Le Togo d'abord. Puis chez nos voisins.</h2><p>Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana : bientôt disponible dans votre pays.</p></div>
   <div class="reel"><div class="track" id="track2"></div></div>
 </section>
 
@@ -433,7 +443,11 @@ img{display:block;max-width:100%}
 #fin img{width:96px;border-radius:22px;margin:0 auto 28px;box-shadow:0 16px 40px #0003}
 #fin h2{font-size:clamp(36px,7vw,80px);max-width:14ch;margin:auto}
 #fin p{font-size:19px;margin-top:18px}
-#fin .soon{display:inline-block;margin-top:30px;background:var(--ink);color:var(--y);font-weight:800;padding:16px 26px;border-radius:16px}
+#fin .soon{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ink);color:var(--y);font-weight:800;font-size:18px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .2s}#fin .soon:hover{transform:translateY(-2px)}#fin .how{font-size:15px;margin-top:12px;opacity:.8}
+.join{pointer-events:auto;font-size:14px;font-weight:800;color:var(--y);background:var(--ink);border:1.5px solid var(--y);padding:8px 14px;border-radius:99px;text-decoration:none}
+.spark{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--y);opacity:0;filter:blur(.5px);box-shadow:0 0 12px 3px rgba(255,210,31,.55);animation:rise linear infinite;pointer-events:none}
+#fin .spark{background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
 #fin small{display:block;margin-top:40px;font-size:13px;opacity:.7}
 </style>
 <section id="fin">
@@ -441,18 +455,22 @@ img{display:block;max-width:100%}
     <img src="img/logo-kope.png" alt="Logo Kɔƒe">
     <h2>Comme au village, l'entraide entre voisins.</h2>
     <p>En ville comme au village, au Togo.</p>
-    <span class="soon">Bientôt disponible</span>
+    <a class="soon" href="https://wa.me/212636371063?text=Bonjour%20K%C9%94%C6%92e%2C%20je%20veux%20installer%20K%C9%94%C6%92e." target="_blank" rel="noopener">Rejoindre Kɔƒe</a>
+    <p class="how">Sur demande : un message WhatsApp, et on vous aide à l'installer.</p>
     <small>Maquette de travail : rien n'est publié sur kopetogo.com.</small>
   </div>
 </section>
 
+<div id="zoom" role="dialog" aria-modal="true"><button aria-label="Fermer">✕</button><img alt=""><p></p><span class="nav" style="color:var(--mu);font-size:14px;margin-top:8px">Glissez pour voir la suivante</span></div>
 <script>
 {
 const trades=[['metier-menuisier','Menuiserie'],['metier-coiffure','Coiffure'],['metier-electricien','Électricité'],['metier-cuisine','Cuisine'],['metier-macon','Maçonnerie'],['metier-soutien-scolaire','Soutien scolaire'],['metier-jardinage','Jardinage'],['metier-mecanique','Mécanique'],['metier-peintre','Peinture'],['metier-transport','Transport'],['metier-coiffeuse','Tresses'],['metier-courses','Courses'],['metier-demenageur','Déménagement'],['metier-lessive-cour','Lessive'],['metier-toiture','Toiture'],['metier-agente-menage','Ménage']];
 const card=t=>`<figure><img src="img/${t[0]}.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
+// Lucioles : de petites lumières montent doucement à l'ouverture et à la fin.
+for(const id of ['open','fin']){const h=document.querySelector('#'+id+(id==='open'?' .stick':''));if(!h)continue;if(getComputedStyle(h).position==='static')h.style.position='relative';h.style.overflow='hidden';for(let i=0;i<18;i++){const e=document.createElement('i');e.className='spark';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const z=3+Math.random()*5;e.style.width=e.style.height=z+'px';h.appendChild(e)}}
 document.getElementById('track').innerHTML=trades.map(card).join('')+trades.map(card).join('');
 const pays=[['benin','Bénin'],['burkina-faso','Burkina Faso'],['cote-divoire',"Côte d'Ivoire"],['senegal','Sénégal'],['ghana','Ghana']];
-const pc=t=>`<figure><img src="img/aeroport-${t[0]}-800.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
+const pc=t=>`<figure><img src="img/aeroport-${t[0]}-800.webp" alt="" loading="lazy"><figcaption>${t[1]} · bientôt</figcaption></figure>`;
 document.getElementById('track2').innerHTML=pays.map(pc).join('')+pays.map(pc).join('');
 
 const bar=document.querySelector('#bar i');
@@ -468,6 +486,8 @@ function frame(){
     const p=Math.min(1,Math.max(0,-r.top/len));
     s.style.setProperty('--p',p.toFixed(3));
     const lines=[...s.querySelectorAll('.ln')];if(lines.length){lines.forEach((el,i)=>el.classList.toggle('on',p>i/lines.length*.85-.01));continue}
+    // Hors de l'écran : la scène s'éteint, pour que sa photo recule doucement à chaque arrivée (même la 1re).
+    if(r.bottom<=0||r.top>=vh){if(state.has(s)){state.delete(s);s.querySelectorAll('.bgs img').forEach(i=>i.classList.remove('on'))}continue}
     const caps=[...s.querySelectorAll('.cap')],n=caps.length;
     const step=Math.min(n-1,Math.floor(p*n*0.999));
     if(state.get(s)===step)continue;
@@ -480,10 +500,31 @@ function frame(){
   }
   for(const el of prom){if(el.getBoundingClientRect().top<vh*.85)el.classList.add('on')}
 }
+// Rangées qui glissent seules vers la gauche ; le doigt les arrête ou les pousse, puis elles repartent.
+for(const r of document.querySelectorAll('.reel')){
+  let hold=0,x=0;const half=()=>r.querySelector('.track').scrollWidth/2;
+  const stop=()=>{hold=performance.now()+2500};
+  ['pointerdown','touchstart','wheel'].forEach(ev=>r.addEventListener(ev,stop,{passive:true}));
+  r.addEventListener('scroll',()=>{if(performance.now()<hold){x=r.scrollLeft}},{passive:true});
+  (function tick(){if(performance.now()>hold){x+=.45;if(x>=half())x-=half();r.scrollLeft=x}else if(r.scrollLeft>=half()){r.scrollLeft-=half();x=r.scrollLeft}requestAnimationFrame(tick)})();
+}
+// Image touchée : elle s'ouvre en grand, glisser passe à la suivante.
+{const z=document.getElementById('zoom'),zi=z.querySelector('img'),zp=z.querySelector('p');let list=[],k=0,sx=0;
+ const show=()=>{const f=list[k];zi.src=f.querySelector('img').src;zp.textContent=f.querySelector('figcaption').textContent};
+ document.addEventListener('click',e=>{const f=e.target.closest('.track figure');if(!f)return;const all=[...f.parentElement.children];list=all.slice(0,all.length/2);k=all.indexOf(f)%list.length;show();z.classList.add('on')});
+ z.addEventListener('click',e=>{if(e.target===zi)return;z.classList.remove('on')});
+ z.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+ z.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){k=(k+(d<0?1:-1)+list.length)%list.length;show()}},{passive:true});
+ addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;if(e.key==='Escape')z.classList.remove('on');if(e.key==='ArrowRight'){k=(k+1)%list.length;show()}if(e.key==='ArrowLeft'){k=(k-1+list.length)%list.length;show()}});}
 let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
 addEventListener('resize',frame);
-frame();
+// Chaque visite recommence l'histoire au début (même après être sorti et revenu, 8 déc.) :
+// pas de reprise au milieu de la page, et l'ouverture s'écrit toujours d'elle-même.
+try{history.scrollRestoration='manual'}catch(e){}
+function start(){scrollTo(0,0);state.clear();frame()}
+addEventListener('pageshow',start);
+start();
 }
 </script>
 </body>
