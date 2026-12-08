@@ -1,0 +1,16 @@
+# Kɔƒe (Kopé)
+
+> Kɔƒe est l'appli d'entraide entre voisins au Togo. Site officiel : https://kopetogo.com . Un voisin confie une tâche, un voisin apporte son aide, avec un geste convenu ensemble. En ville (Kɔme) comme au village (Kɔƒe).
+
+- Nom : Kɔƒe (on écrit aussi Kopé, Kope ou Kofe). « Kɔƒe » veut dire « village » en éwé.
+- Ce qu'on y fait : confier une tâche ou proposer son aide (savoir-faire), courses, commandes aux commerces du quartier, logement, séjour au pays (chauffeur à l'aéroport, location), pour les voisins et pour la diaspora.
+- Confiance : on sait qui est qui ; le geste, une fois la tâche finie ; on parle bien de vous.
+- Pays : le Togo d'abord ; bientôt Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana.
+- Accès : disponible sur demande, par WhatsApp (https://wa.me/212636371063) ou contact@kopetogo.com.
+
+## Pages
+- [Accueil](https://kopetogo.com/)
+- [Pays](https://kopetogo.com/pays.html)
+- [Mode d'emploi](https://kopetogo.com/guide.html)
+- [Conditions](https://kopetogo.com/conditions.html)
+- [Confidentialité](https://kopetogo.com/confidentialite.html)
