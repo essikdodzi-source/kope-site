@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="KBmM2_PkZrU_PniijYtkhua1tYpzudocEs5bDwwFl3E" />
-<title>Kɔƒe — Comme au village, l'entraide entre habitants</title>
+<title>Kɔƒe (Kopé) — Comme au village, l'entraide entre habitants</title>
 <meta name="description" content="Kɔƒe (Kopé) : comme au village, l'entraide entre habitants. L'appli qu'on ouvre pour faire le bien autour de soi : confiez à un voisin une tâche que vous pourriez faire vous-même, et faites-lui un geste. Site officiel : kopetogo.com. Disponible sur demande.">
 <link rel="canonical" href="https://kopetogo.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kɔƒe">
-<meta property="og:title" content="Kɔƒe — Comme au village, l'entraide entre habitants">
+<meta property="og:title" content="Kɔƒe (Kopé) — Comme au village, l'entraide entre habitants">
 <meta property="og:description" content="Kɔƒe (Kopé) : comme au village, l'entraide entre habitants. L'appli qu'on ouvre pour faire le bien autour de soi : confiez à un voisin une tâche que vous pourriez faire vous-même, et faites-lui un geste. Site officiel : kopetogo.com. Disponible sur demande.">
 <meta property="og:url" content="https://kopetogo.com/">
 <meta property="og:image" content="https://kopetogo.com/assets/img/logo-kope-hd.png">
@@ -35,6 +35,14 @@ img{display:block;max-width:100%}
 .scene{position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Bande tissée inspirée du kente éwé : les fils glissent doucement avec le défilement. */
+.kente{height:clamp(14px,1.4vw,22px);background:
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(15,15,12,.9) 46px 52px,transparent 52px 98px,#16a34a 98px 102px,transparent 102px 148px,#e11d48 148px 151px,transparent 151px 196px),
+  repeating-linear-gradient(0deg,var(--y) 0 3px,#e6bd12 3px 6px);
+  background-position:calc(var(--k,0) * -1px) 0,0 0}
+.kente.dk{background:
+  repeating-linear-gradient(90deg,transparent 0 46px,var(--y) 46px 52px,transparent 52px 98px,#16a34a 98px 102px,transparent 102px 148px,#e11d48 148px 151px,transparent 151px 196px),
+  repeating-linear-gradient(0deg,#1a1a15 0 3px,#24231c 3px 6px);background-position:calc(var(--k,0) * -1px) 0,0 0}
 </style>
 </head>
 <body>
@@ -55,11 +63,16 @@ img{display:block;max-width:100%}
 #open{height:230vh}
 #open .stick{display:grid;place-items:center;text-align:center;padding:76px max(6vw,20px) 104px;background:radial-gradient(ellipse at 50% 60%,#2a2612 0%,var(--ink) 62%)}
 #open .logo{width:clamp(64px,min(14vw,14vh),120px);border-radius:24px;margin:0 auto 34px;box-shadow:0 20px 60px #0009;transform:scale(calc(1.25 - var(--p,0)*.35));opacity:calc(1 - var(--p,0)*1.4)}
-#open h1{font-size:clamp(28px,min(7vw,8.5vh),76px);max-width:15ch;margin:auto;overflow-wrap:break-word}
-#open h1 span{display:block;opacity:.08;transform:translateY(14px);transition:opacity .7s,transform .7s}
+#open .stick>div:first-child{width:100%}
+#open h1{font-size:clamp(30px,min(7.4vw,9vh),112px);width:100%;max-width:none;margin:auto;text-align:center;overflow-wrap:break-word}
+#open h1 span{display:block;text-align:center;opacity:.08;transform:translateY(14px);transition:opacity .7s,transform .7s}
 #open h1 span.on{opacity:1;transform:none}
 #open h1 .y{color:var(--y)}
-.hint{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:8px}
+.quartier{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(30svh,260px);pointer-events:none}
+.quartier .b{fill:#1d1b12}.quartier .h{fill:#221f13}.quartier .r{fill:#2b2715}
+.quartier .w{fill:#2e2a18;transition:fill 1.2s ease,filter 1.2s ease}
+.quartier .w.lit{fill:var(--y);filter:drop-shadow(0 0 6px rgba(255,210,31,.55))}
+.hint{z-index:2;position:absolute;width:max-content;margin:auto;padding:8px 16px 10px;border-radius:18px;background:rgba(15,15,12,.78);backdrop-filter:blur(6px);left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint b{width:22px;height:36px;border:2px solid var(--mu);border-radius:12px;position:relative}
 .hint b::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--y);animation:wheel 1.6s infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
@@ -70,6 +83,7 @@ img{display:block;max-width:100%}
       <img class="logo" src="assets/img/logo-kope.png" alt="Logo Kɔƒe">
       <h1><span class="ln">Au Togo,</span><span class="ln">personne ne doit rester</span><span class="ln y">seul dans la difficulté.</span></h1>
     </div>
+    <svg class="quartier" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
     <div class="hint"><b></b>Faites défiler, l'histoire commence</div>
   </div>
 </section>
@@ -79,11 +93,11 @@ img{display:block;max-width:100%}
 <style>
 #pourquoi{height:420vh}
 #pourquoi .stick{display:grid;align-content:center;padding:90px max(7vw,22px) 40px;background:linear-gradient(180deg,var(--ink) 0%,#17150b 100%)}
-#pourquoi .ln{display:block;max-width:30ch;font-size:clamp(17px,min(3.2vw,3.6vh),30px);line-height:1.4;font-weight:600;color:var(--w);opacity:.1;transform:translateY(10px);transition:opacity .7s,transform .7s;margin:0 0 .7em}
+#pourquoi .ln{display:block;max-width:none;font-size:clamp(18px,min(3.4vw,4vh),46px);line-height:1.4;font-weight:600;color:var(--w);opacity:.1;transform:translateY(10px);transition:opacity .7s,transform .7s;margin:0 0 .7em}
 #pourquoi .ln.on{opacity:1;transform:none}
 #pourquoi .ln b{color:var(--y)}
 #pourquoi .ln.big{font-size:clamp(24px,min(5vw,6vh),52px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.4em}
-@media (min-width:900px){#pourquoi .stick{padding-left:14vw}}
+@media (min-width:900px){#pourquoi .stick{padding-left:7vw;padding-right:7vw}}
 </style>
 <section class="scene" id="pourquoi" data-sticky>
   <div class="stick"><div>
@@ -259,13 +273,13 @@ img{display:block;max-width:100%}
 <!-- Savoir-faire -->
 <style>
 #savoir{background:var(--y);color:var(--ink);padding:clamp(70px,11vw,140px) 0}
-#savoir .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 40px}
-#savoir h2{font-size:clamp(34px,6.5vw,72px);max-width:13ch}
-#savoir p{font-size:19px;max-width:40ch;margin-top:14px}
+#savoir .in{padding:0 max(6vw,20px);margin:0 0 40px}
+#savoir h2{font-size:clamp(34px,7vw,120px)}
+#savoir p{font-size:clamp(18px,1.7vw,28px);max-width:none;margin-top:14px}
 .reel{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab}.reel::-webkit-scrollbar{display:none}
 .track{display:flex;gap:14px;width:max-content;padding:0 max(6vw,20px)}
 .track figure{cursor:zoom-in;transition:transform .25s}.track figure:active{transform:scale(.97)}
-.track figure{margin:0;width:clamp(170px,22vw,240px);flex:none;background:var(--ink);color:var(--w);border-radius:18px;overflow:hidden}
+.track figure{margin:0;width:clamp(170px,22vw,380px);flex:none;background:var(--ink);color:var(--w);border-radius:18px;overflow:hidden}
 .track img{width:100%;aspect-ratio:9/8;object-fit:cover}
 .track figcaption{padding:10px 14px 13px;font-weight:600}
 #zoom{position:fixed;inset:0;z-index:90;background:rgba(10,10,8,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
@@ -276,6 +290,7 @@ img{display:block;max-width:100%}
 #zoom .nav{position:static;width:auto;height:auto;background:none;color:var(--mu);font-size:15px;margin-top:10px}
 @keyframes zin{from{opacity:0;transform:scale(.97)}}
 </style>
+<div class="kente dk" aria-hidden="true"></div>
 <section id="savoir">
   <div class="in"><h2>Chacun sait faire quelque chose.</h2><p>Un savoir-faire, un peu de temps : c'est assez pour aider un voisin. Et un jour, c'est lui qui vous aidera.</p></div>
   <div class="reel"><div class="track" id="track"></div></div>
@@ -330,24 +345,29 @@ img{display:block;max-width:100%}
 <!-- Tout reste écrit -->
 <style>
 #traces{padding:clamp(80px,12vw,150px) max(6vw,20px);background:var(--w);color:var(--ink)}
-#traces h2{font-size:clamp(32px,5.5vw,60px);max-width:15ch}
-#traces .sub{font-size:19px;max-width:44ch;margin:14px 0 40px;color:#4b4a44}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;max-width:1140px}
-.doc{background:#fff;border-radius:6px;padding:22px 22px 26px;box-shadow:0 1px 0 #e3dfd3,0 18px 40px rgba(20,18,10,.12);transform:rotate(var(--r));opacity:0;translate:0 30px;transition:opacity .8s,translate .8s}
+#traces h2{font-size:clamp(32px,6vw,110px)}
+#traces .sub{font-size:clamp(18px,1.7vw,28px);max-width:none;margin:14px 0 40px;color:#4b4a44}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(18px,2vw,36px)}
+.doc{position:relative;background:#fff;border-radius:6px;padding:clamp(22px,2vw,36px) clamp(22px,2vw,36px) 108px;box-shadow:0 1px 0 #e3dfd3,0 18px 40px rgba(20,18,10,.12);transform:rotate(var(--r));opacity:0;translate:0 30px;transition:opacity .8s,translate .8s}
 .doc.on{opacity:1;translate:0 0}
 .doc header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
 .doc header img{width:30px;border-radius:7px}.doc header b{font-size:13px}
-.doc h3{font-size:20px;margin-bottom:10px}
+.doc h3{font-size:clamp(20px,1.6vw,30px);margin-bottom:10px}
+.doc .row{font-size:clamp(14px,1.1vw,18px)!important}
+/* Tampon Kɔƒe : posé de travers, comme sur un vrai reçu */
+.doc .stamp{position:absolute;right:18px;bottom:16px;width:76px;height:76px;border-radius:50%;border:2.5px solid rgba(22,138,76,.7);color:rgba(22,138,76,.8);display:grid;place-items:center;text-align:center;font:800 11px/1.15 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-14deg) scale(1.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .5s,opacity .3s .5s}
+.doc.on .stamp{transform:rotate(-14deg) scale(1);opacity:1}
 .doc .row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px dashed #d8d3c4;padding:6px 0}
 .doc .row b{white-space:nowrap}
 </style>
+<div class="kente" aria-hidden="true"></div>
 <section id="traces">
   <h2>Tout est écrit, rien n'est caché.</h2>
-  <p class="sub">L'entente, les preuves en photo, les factures et les reçus restent dans le dossier de chaque tâche. Personne n'a à se souvenir de rien.</p>
+  <p class="sub">Le récapitulatif de l'entente, les photos de la tâche accomplie et les reçus de Kɔƒe restent dans le dossier de chaque tâche. Personne n'a à se souvenir de rien.</p>
   <div class="docs">
-    <div class="doc" style="--r:-1.2deg"><header><img src="assets/img/logo-kope.png" alt=""><b>F-0248</b></header><h3>Facture du commerce</h3><div class="row"><span>Riz, huile, savon</span><b>en photo</b></div><div class="row"><span>Commerce</span><b>Boutique Mawuena</b></div></div>
-    <div class="doc" style="--r:.8deg"><header><img src="assets/img/logo-kope.png" alt=""><b>KOP-GG</b></header><h3>Geste gardé</h3><div class="row"><span>Porte de cuisine</span><b>remis une fois la tâche finie</b></div><div class="row"><span>Entente</span><b>avec Kodjo</b></div></div>
-    <div class="doc" style="--r:-.5deg"><header><img src="assets/img/logo-kope.png" alt=""><b>KOP-GR</b></header><h3>Geste remis</h3><div class="row"><span>À Kodjo</span><b>tâche accomplie</b></div><div class="row"><span>Preuve</span><b>photo jointe</b></div></div>
+    <div class="doc" style="--r:-1.2deg"><header><img src="assets/img/logo-kope.png" alt=""><b>KOP-C</b></header><h3>Récapitulatif de l'entente</h3><div class="row"><span>Tâche</span><b>porte de cuisine</b></div><div class="row"><span>Entre</span><b>Afi et Kodjo</b></div><span class="stamp">Entente<br>conclue</span></div>
+    <div class="doc" style="--r:.8deg"><header><img src="assets/img/logo-kope.png" alt=""><b>KOP-GG</b></header><h3>Geste gardé</h3><div class="row"><span>Porte de cuisine</span><b>remis une fois la tâche finie</b></div><div class="row"><span>Entente</span><b>avec Kodjo</b></div><span class="stamp">Gardé<br>par Kɔƒe</span></div>
+    <div class="doc" style="--r:-.5deg"><header><img src="assets/img/logo-kope.png" alt=""><b>KOP-GR</b></header><h3>Geste remis</h3><div class="row"><span>À Kodjo</span><b>tâche accomplie</b></div><div class="row"><span>Preuve</span><b>photo jointe</b></div><span class="stamp">Remis</span></div>
   </div>
 </section>
 
@@ -419,26 +439,27 @@ img{display:block;max-width:100%}
 <!-- Pays -->
 <style>
 #pays{background:var(--ink2);padding:clamp(70px,11vw,140px) 0}
-#pays .in{padding:0 max(6vw,20px);max-width:1240px;margin:0 auto 36px}
-#pays h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch}#pays p{color:var(--mu);font-size:19px;margin-top:12px;max-width:42ch}
+#pays .in{padding:0 max(6vw,20px);margin:0 0 36px}
+#pays h2{font-size:clamp(32px,6vw,110px)}#pays p{color:var(--mu);font-size:clamp(18px,1.7vw,28px);margin-top:12px}
 
-#pays figure{width:clamp(220px,30vw,320px);background:#25241d}
+#pays figure{width:clamp(220px,30vw,480px);background:#25241d}
 #pays figure img{aspect-ratio:16/10}
 </style>
+<div class="kente dk" aria-hidden="true"></div>
 <section id="pays">
-  <div class="in"><h2>Le Togo d'abord. Puis chez nos voisins.</h2><p>Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana : bientôt disponible dans votre pays.</p></div>
+  <div class="in"><h2>Bientôt chez nos voisins.</h2><p>Bénin, Burkina Faso, Côte d'Ivoire, Sénégal, Ghana.</p></div>
   <div class="reel"><div class="track" id="track2"></div></div>
 </section>
 
 <!-- Confiance -->
 <style>
 #confiance{padding:clamp(80px,12vw,150px) max(6vw,20px);background:var(--ink2)}
-#confiance h2{font-size:clamp(32px,5.5vw,60px);max-width:16ch;margin:0 auto 46px;text-align:center}
-.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;max-width:1140px;margin:auto}
+#confiance h2{font-size:clamp(32px,6vw,110px);margin:0 auto 46px;text-align:center}
+.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,2vw,36px);margin:auto}
 .prom div{border:1px solid var(--line);border-radius:22px;padding:28px 26px;background:rgba(255,255,255,.03);opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
 .prom div.on{opacity:1;transform:none}.prom div:nth-child(2){transition-delay:.15s}.prom div:nth-child(3){transition-delay:.3s}
 .prom svg{width:34px;height:34px;color:var(--y);margin-bottom:16px}
-.prom h3{font-size:24px;margin-bottom:8px}.prom p{color:var(--mu)}
+.prom div{padding:clamp(28px,3vw,52px)!important}.prom h3{font-size:clamp(22px,1.9vw,34px);margin-bottom:8px}.prom p{color:var(--mu);font-size:clamp(16px,1.3vw,22px)}
 </style>
 <section id="confiance">
   <h2>Pensé pour que chacun soit rassuré.</h2>
@@ -453,20 +474,24 @@ img{display:block;max-width:100%}
 <style>
 #fin{min-height:100svh;background:var(--y);color:var(--ink);display:grid;place-items:center;text-align:center;padding:90px max(6vw,20px) calc(60px + env(safe-area-inset-bottom))}
 #fin img{width:96px;border-radius:22px;margin:0 auto 28px;box-shadow:0 16px 40px #0003}
-#fin h2{font-size:clamp(36px,7vw,80px);max-width:14ch;margin:auto}
-#fin p{font-size:19px;margin-top:18px}
+#fin{position:relative;overflow:hidden;padding-bottom:calc(min(26svh,220px) + 40px)!important}
+#fin>div{position:relative;z-index:1}
+#fin h2{font-size:clamp(36px,7.5vw,130px);margin:auto}
+#fin .quartier{height:min(26svh,220px)}#fin .quartier .b,#fin .quartier .h,#fin .quartier .r{fill:rgba(15,15,12,.13)}#fin .quartier .w{fill:rgba(15,15,12,.08)}#fin .quartier .w.lit{fill:#fff;filter:none}
+#fin p{font-size:clamp(18px,1.7vw,28px);margin-top:18px}
+#fin .say{font-size:15px;margin-top:10px;opacity:.75}
 #fin .soon{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ink);color:var(--y);font-weight:800;font-size:18px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .2s}#fin .soon:hover{transform:translateY(-2px)}#fin .how{font-size:15px;margin-top:12px;opacity:.8}
 .join{pointer-events:auto;font-size:14px;font-weight:800;color:var(--y);background:var(--ink);border:1.5px solid var(--y);padding:8px 14px;border-radius:99px;text-decoration:none}
-.spark{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--y);opacity:0;filter:blur(.5px);box-shadow:0 0 12px 3px rgba(255,210,31,.55);animation:rise linear infinite;pointer-events:none}
-#fin .spark{background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7)}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
 #fin small a{color:inherit}#fin small{display:block;margin-top:40px;font-size:13px;opacity:.7}
 </style>
+<div class="kente dk" aria-hidden="true"></div>
 <section id="fin">
+  <svg class="quartier" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
   <div>
     <img src="assets/img/logo-kope.png" alt="Logo Kɔƒe">
     <h2>Comme au village, l'entraide entre voisins.</h2>
     <p>En ville comme au village, l'entraide entre habitants.</p>
+    <p class="say">Kɔƒe se dit « Kopé » : le village, en éwé.</p>
     <a class="soon" href="https://wa.me/212636371063?text=Bonjour%20K%C9%94%C6%92e%2C%20je%20veux%20installer%20K%C9%94%C6%92e." target="_blank" rel="noopener">Rejoindre Kɔƒe</a>
     <p class="how">Sur demande : un message WhatsApp, et on vous aide à l'installer.</p>
     <small>Contact : <a href="mailto:contact@kopetogo.com">contact@kopetogo.com</a><br><a href="pays.html">Pays</a> · <a href="guide.html">Mode d'emploi</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="suppression-compte.html">Supprimer mon compte</a></small>
@@ -478,8 +503,24 @@ img{display:block;max-width:100%}
 {
 const trades=[['metier-menuisier','Menuiserie'],['metier-coiffure','Coiffure'],['metier-electricien','Électricité'],['metier-cuisine','Cuisine'],['metier-macon','Maçonnerie'],['metier-soutien-scolaire','Soutien scolaire'],['metier-jardinage','Jardinage'],['metier-mecanique','Mécanique'],['metier-peintre','Peinture'],['metier-transport','Transport'],['metier-coiffeuse','Tresses'],['metier-courses','Courses'],['metier-demenageur','Déménagement'],['metier-lessive-cour','Lessive'],['metier-toiture','Toiture'],['metier-agente-menage','Ménage']];
 const card=t=>`<figure><img src="assets/img/${t[0]}.webp" alt="" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`;
-// Lucioles : de petites lumières montent doucement à l'ouverture et à la fin.
-for(const id of ['open','fin']){const h=document.querySelector('#'+id+(id==='open'?' .stick':''));if(!h)continue;if(getComputedStyle(h).position==='static')h.style.position='relative';h.style.overflow='hidden';for(let i=0;i<18;i++){const e=document.createElement('i');e.className='spark';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*18)+'s';const z=3+Math.random()*5;e.style.width=e.style.height=z+'px';h.appendChild(e)}}
+// Le quartier : immeubles de Kɔme à gauche, cases de Kɔƒe à droite ; les fenêtres s'allument une à une,
+// comme des voisins qui se réveillent pour aider (remplace les lucioles, 14 déc.).
+function quartier(svg){
+  const W=innerWidth<700?760:1600,H=260;let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);let out='',x=0;
+  while(x<W*0.56){const w=70+rnd()*80,h=110+rnd()*140;out+=`<rect class="b" x="${x}" y="${H-h}" width="${w-6}" height="${h}" rx="3"/>`;
+    for(let wy=H-h+16;wy<H-22;wy+=26)for(let wx=x+12;wx<x+w-24;wx+=22)out+=`<rect class="w" x="${wx}" y="${wy}" width="10" height="13" rx="1.5"/>`;x+=w}
+  x+=20;
+  while(x<W){const w=90+rnd()*60,h=60+rnd()*30,cx=x+w/2,r=h*.9;
+    out+=`<rect class="h" x="${x+8}" y="${H-h}" width="${w-16}" height="${h}" rx="6"/><path class="r" d="M${x-4} ${H-h+4} L${cx} ${H-h-r} L${x+w+4} ${H-h+4} Z"/>`;
+    out+=`<rect class="r" x="${cx-7}" y="${H-h*.62}" width="14" height="${h*.62}" rx="7"/><rect class="w" x="${x+16}" y="${H-h*.75}" width="11" height="11" rx="2"/><rect class="w" x="${x+w-27}" y="${H-h*.75}" width="11" height="11" rx="2"/>`;x+=w+14}
+  svg.innerHTML=out;return [...svg.querySelectorAll('.w')];
+}
+function allumer(ws,part,ms){const order=ws.map((w,i)=>[Math.random(),w]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).slice(0,Math.round(ws.length*part));
+  order.forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),i*ms/order.length))}
+const qOpen=document.querySelector('#open .quartier'),qFin=document.querySelector('#fin .quartier');
+if(qOpen)allumer(quartier(qOpen),.6,7000);
+if(qFin){const ws=quartier(qFin);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){allumer(ws,.9,3500);o.disconnect()}}).observe(qFin)}
 document.getElementById('track').innerHTML=trades.map(card).join('')+trades.map(card).join('');
 const pays=[['benin','Bénin'],['burkina-faso','Burkina Faso'],['cote-divoire',"Côte d'Ivoire"],['senegal','Sénégal'],['ghana','Ghana']];
 const pc=t=>`<figure><img src="assets/img/aeroport-${t[0]}-800.webp" alt="" loading="lazy"><figcaption>${t[1]} · bientôt</figcaption></figure>`;
@@ -493,6 +534,7 @@ const state=new Map();
 function frame(){
   const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
   bar.style.width=(max>0?scrollY/max*100:0)+'%';
+  document.documentElement.style.setProperty('--k',(scrollY*.25).toFixed(0));
   for(const s of scenes){
     const r=s.getBoundingClientRect(),len=s.offsetHeight-vh;
     const p=Math.min(1,Math.max(0,-r.top/len));
